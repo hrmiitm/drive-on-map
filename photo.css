@@ -1,0 +1,97 @@
+:root{font:15px system-ui,sans-serif;color:#fff;--yellow:#ffdf47;--glass:#0e141ceb;color-scheme:dark;background:#0a1019}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;user-select:none}
+#stage,#stage canvas,body:after{position:fixed;inset:0;width:100%;height:100%}
+#stage{touch-action:none}
+body:after{content:"";background:linear-gradient(#07101fc7,transparent 17%,transparent 65%,#03081380 93%,#050a16b3);pointer-events:none;z-index:1}
+header,section,footer,#help,#touch,#loading{position:fixed;z-index:2}
+header{top:22px;left:2.3%;right:2.3%;display:flex;align-items:center;gap:10px;text-shadow:0 1px 7px #0b1323a3}
+.brand{display:flex;align-items:center;font-weight:900;font-size:24px;letter-spacing:-1.2px;font-style:italic;gap:9px;white-space:nowrap}
+.brand svg{color:var(--yellow)}
+.location{display:grid;border-left:1px solid #ffffff69;padding-left:21px;margin:0 auto 0 12px;line-height:1.25}
+.location strong{font-size:16px}.location span{font-size:12px;font-weight:500}
+button,nav,#help,#map,#touch button{border:1px solid #ffffff32;border-radius:11px;color:white;background:var(--glass)}
+nav{display:flex;padding:4px;gap:2px}
+button{font:650 13px system-ui;cursor:pointer;touch-action:none}
+nav button{border-radius:7px;border:none;background:none;padding:8px 17px}
+button:hover{background:#2d3746}
+button[aria-pressed=true],#again{background:var(--yellow);color:#12161e}
+.icon{width:44px;height:44px;display:grid;place-items:center}
+.icon svg{width:21px;stroke:currentColor;stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#map{bottom:40px;left:2.3%;overflow:hidden;width:min(226px,21vw);box-shadow:0 4px 12px #0002}
+#mini{display:block;width:100%;height:auto}
+.distance{font-size:12px;display:flex;align-items:center;gap:4px;padding:10px 14px;border-top:1px solid #ffffff20;color:#ced6e2}
+.distance strong{color:white}.distance i{width:13px;height:11px;margin-right:5px;background:repeating-conic-gradient(#fff 0 25%,#303643 0 50%) 0 0/6px 6px;transform:skew(-10deg)}
+#dash{right:2.3%;bottom:34px;width:clamp(128px,14vw,182px);aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(closest-side,#080e19ed 50%,#0c121daa 96%,transparent 99%);border-radius:50%}
+#dash svg{position:absolute;width:100%;inset:0;transform:rotate(135deg);stroke:#ffffff50;stroke-width:5;fill:none;stroke-dasharray:75 100;stroke-linecap:round}
+#dial{stroke:var(--yellow);stroke-dasharray:0 100}
+#gear{font-weight:850;font-size:14px;color:var(--yellow)}
+#speed{font-size:clamp(44px,5.2vw,72px);line-height:1;font-weight:800;font-style:italic;letter-spacing:-3px;padding-right:5px}
+#dash span{font-size:11px;letter-spacing:2px;font-weight:700;margin-top:6px}
+#help{display:flex;gap:17px;bottom:40px;left:50%;transform:translateX(-50%);padding:11px 16px;font-size:12px;font-weight:550;white-space:nowrap}
+kbd{font:650 13px system-ui;display:inline-block;padding:2px 5px;min-width:23px;text-align:center;border:1px solid #ffffff4d;border-radius:5px;background:#ffffff10;margin-right:2px}
+#touch{display:none}
+footer{bottom:9px;left:2.3%;right:2.3%;font-size:11px;text-shadow:0 1px 4px #000}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}footer a:last-child{float:right}
+#loading,#finish{top:49%;left:50%;transform:translate(-50%,-50%);border-radius:14px;background:var(--glass);text-align:center;padding:23px 30px;min-width:min(350px,95%)}
+#finish strong{font-size:25px}#finish p{color:#ccd6e2;margin:6px 0 19px}
+#again,#finish a{display:inline-block;padding:10px 12px;border-radius:7px;font-weight:700;font-size:13px}
+@media(max-width:950px){#help{gap:8px;font-size:11px;padding:7px}#help span:last-child{display:none}.brand{font-size:19px}.location{padding-left:10px;margin-left:0}nav button{padding:8px 11px}}
+@media(max-width:750px),(pointer:coarse){#help{display:none}#touch{display:flex;bottom:34px;left:2%;right:2%;gap:6px}#touch button{font-size:22px;width:57px;height:50px}#touch button:nth-child(3){margin-left:auto}#map,#dash{bottom:99px}#map{width:144px}.distance{font-size:11px;padding:6px}#dash{width:116px}}
+@media(max-width:690px){.brand{display:none}header{gap:4px;top:10px}.location{border:0;padding:0}.location strong{font-size:13px}.location span{font-size:10px}nav button{font-size:11px;padding:7px}.icon{width:34px;height:34px}footer{font-size:9px}#full{display:none}}
+@media(max-height:540px){header{top:8px}#map{width:121px}#dash{width:98px}#speed{font-size:33px}.distance{padding:5px;font-size:10px}#map,#dash{bottom:85px}#mini{display:none}#help{bottom:28px}}
+[hidden]{display:none!important}
+#map{position:fixed;z-index:2;padding:0;text-align:left}
+#lab{background:var(--glass);border:1px solid #ffffff32;border-radius:11px}
+.select-route{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 14px;color:var(--yellow)}
+.select-route svg{height:17px;width:17px;fill:none;stroke:currentColor;stroke-width:2}
+#maneuvers,#notice{position:fixed;z-index:2;display:flex;gap:7px;left:2.3%;top:82px}
+#notice{top:132px;border-radius:9px;background:var(--glass);padding:10px 14px;max-width:90%;font-size:13px}
+#maneuvers button{padding:9px 14px}
+#left,#right{color:var(--yellow)}
+#left[aria-pressed=true],#right[aria-pressed=true]{color:#111}
+#picker{width:min(1080px,95vw);height:min(720px,93vh);max-width:none;max-height:none;background:#141b26;color:#f5f7fc;padding:0;border:1px solid #ffffff2a;border-radius:18px;overflow:hidden}
+#picker[open]{display:grid;grid-template-columns:320px 1fr}
+#picker::backdrop{background:#070c17ae;backdrop-filter:blur(6px)}
+#planner{grid-area:1/2;background:#202b37;isolation:isolate}
+#planner .leaflet-tile-pane{filter:saturate(.65)}
+#planner .leaflet-control a{color:#15212d}
+#planner .leaflet-control-attribution{font-size:10px}
+aside{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:22px;gap:12px}
+.panel-title,.actions,#range,.examples,#pin-form{display:flex;align-items:center;gap:7px}
+.panel-title{justify-content:space-between}
+#picker h1{font-size:22px;margin:0;letter-spacing:-.7px}
+#picker p{font-size:13px;line-height:1.48;color:#bdc7d6;margin:0}
+#picker h2{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;margin:6px 0 0;color:#bdc7d6}
+#picker button,#picker input{padding:9px 10px;border-radius:8px}
+#picker #close{font-size:22px;padding:0;width:31px;line-height:30px}
+#picker input{flex:1;min-width:50px;color:white;background:#0b121b;border:1px solid #ffffff45;font:13px system-ui}
+#picker .examples button{font-size:11px;color:var(--yellow);padding:3px 1px;background:none;border:none;margin-right:4px}
+#range button,.actions button{flex:1}
+#paths{display:grid;gap:6px;overflow:auto;min-height:76px;max-height:216px}
+#paths:empty{display:none}
+#paths button{text-align:left;display:grid;gap:3px;background:#202b3b;border-color:transparent;color:white}
+#paths button[aria-pressed=true]{border-color:var(--yellow);background:#363528}
+#paths small{font-size:11px;font-weight:500;color:#b9c6d6}
+#picker #status{font-size:12px}
+.actions{margin-top:auto}
+#go{color:#111;background:var(--yellow)}
+button:disabled{opacity:.48;cursor:default}
+#picker button:focus-visible{outline:2px solid var(--yellow)}
+#help{gap:11px}
+#status button{color:var(--yellow)}
+@media(max-width:940px){.brand{display:none}.location{margin-right:auto}.location strong{font-size:13px}.select-route{padding:0 8px}header{gap:6px}}
+@media(max-width:710px){#picker[open]{grid-template-columns:1fr;grid-template-rows:38% 62%}#planner{grid-area:1/1}aside{gap:7px;padding:14px}#picker #paths{min-height:95px}.location{display:none}#maneuvers{top:65px}#maneuvers button{padding:7px 9px;font-size:12px}#notice{top:110px}.select-route{height:37px;margin-right:auto}.select-route svg{display:none}header{gap:4px}#lab{width:32px;height:35px}nav button{padding:6px}#full{display:none}}
+#maneuvers{flex-wrap:wrap;max-width:96vw}
+#maneuvers button[aria-pressed=true]{background:var(--yellow);color:#080d13}
+#map .distance{white-space:nowrap}
+
+#finish-controls{display:flex;gap:8px}
+#finish-pin{flex:1}
+#planned{font-size:12px;color:var(--yellow)}
+#planned:empty,#status:empty{display:none}
+#picker #paths{flex:1 1 148px;min-height:88px}
+#picker aside{gap:9px}
+#picker .actions{position:sticky;bottom:-5px;background:#141b26;padding-block:5px}
+#paths{align-content:start}
+#paths button{min-height:55px}

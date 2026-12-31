@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Choose a Google Maps pin and drive through real street photos. Start in Singapore or explore a location with KartaView coverage.">
+<title>Drive on Map · Street photo driving game</title>
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<div class="cover" aria-hidden="true"><div id="preview"></div></div>
+<header>
+  <a class="logo" href="./"><i></i>Drive on Map</a>
+  <nav><a href="https://github.com/hrmiitm/drive-on-map#readme">Guide ↗</a><a class="play" href="play.html">Play Singapore <span>→</span></a></nav>
+</header>
+<main>
+  <p class="kicker">Street photo driving game</p>
+  <h1>Pick a road.<br><em>Take the wheel.</em></h1>
+  <p class="lede">Start with a pin in Google Maps. Drive a sports car through real street photos wherever connected coverage is available.</p>
+  <div class="actions">
+    <a draggable="true" id="bookmarklet" title="Drag to your bookmarks bar"><svg width="15" height="21" viewBox="0 0 16 24" aria-hidden="true"><path d="M4 4h.1M12 4h.1M4 12h.1M12 12h.1M4 20h.1M12 20h.1" stroke="currentColor" stroke-linecap="round" stroke-width="4"/></svg>Drive on Map</a>
+    <button id="copy">Copy bookmark URL</button>
+  </div>
+  <p id="copy-status" role="status">Drag the yellow button to your bookmarks bar.</p>
+  <ol>
+    <li>Open <a href="https://www.google.com/maps/@1.276382,103.847017,18z" target="_blank" rel="noopener">Google Maps ↗</a> and choose a starting point.</li>
+    <li>Click <strong>Drive on Map</strong> in your bookmarks bar.</li>
+    <li>Pick a path, set an optional finish and press <strong>Drive</strong>.</li>
+  </ol>
+  <a class="direct" href="play.html?pick=1">Choose a route without the bookmarklet →</a>
+</main>
+<footer><span>Robinson Road · Singapore</span><a href="credits.html">KartaView · CC BY-SA 4.0</a></footer>
+<script type="module" src="setup.js"></script>
+<script type="module" src="preview.js"></script>
+</body></html>

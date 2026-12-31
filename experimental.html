@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experimental · Google Maps drive</title>
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body class="game">
+  <main id="viewport" aria-label="3D driving scene"></main>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">↱</span> Experimental</a>
+    <nav aria-label="Driving areas">
+      <a id="london-link" href="?area=london">London</a>
+      <a id="singapore-link" href="?area=singapore">Marina Bay</a>
+      <a id="straive-link" href="?area=straive">Robinson Rd</a>
+      <a id="key-settings" href="?map=google&amp;keySetup=1">Map key</a>
+      <a class="photo-link" href="play.html">Photo drive</a>
+      <a class="setup-link" href="./">Bookmarklet ↗</a>
+    </nav>
+  </header>
+  <section class="location glass" aria-label="Location">
+    <strong id="district">Loading streets…</strong>
+    <span id="location-detail"></span>
+  </section>
+  <div class="view-controls glass" role="group" aria-label="Camera view">
+    <button type="button" data-camera="chase" aria-pressed="true">Chase</button>
+    <button type="button" data-camera="hood" aria-pressed="false">Driver</button>
+    <button type="button" data-camera="overhead" aria-pressed="false">Overhead</button>
+    <a id="view-switch" href="?map=street">Street View</a>
+  </div>
+  <section class="controls glass" aria-label="Driving controls">
+    <div><kbd>↑</kbd> Accelerate <kbd>↓</kbd> Brake</div>
+    <div><kbd>←</kbd> <kbd>→</kbd> <span id="steer-label">Steer / turn</span></div>
+    <div><kbd>R</kbd> Reset <span class="cycle-hint"><kbd>C</kbd> Camera</span></div>
+  </section>
+  <section class="dashboard glass" aria-label="Dashboard">
+    <div id="turn-indicator" class="turn" aria-live="polite">↑ &nbsp; Follow road</div>
+    <div class="speed"><strong id="speed">0</strong> <span id="speed-unit">km/h</span></div>
+    <div class="speed-track" aria-hidden="true"><div id="speed-bar"></div></div>
+    <button type="button" data-action="reset">Reset</button>
+  </section>
+  <div class="touch" aria-label="On-screen driving controls">
+    <button data-key="ArrowLeft" aria-label="Steer left">←</button>
+    <button data-key="ArrowRight" aria-label="Steer right">→</button>
+    <button data-key="ArrowDown" aria-label="Brake">↓</button>
+    <button data-key="ArrowUp" aria-label="Accelerate">↑</button>
+  </div>
+  <div id="game-status" class="status glass" role="status">Loading 3D scene…</div>
+  <section id="google-connect" class="connection glass" aria-labelledby="connect-title" hidden>
+    <h1 id="connect-title">Connect Google 3D</h1>
+    <p id="connection-message"></p>
+    <form id="key-form">
+      <label for="map-key">Google Maps API key</label>
+      <input id="map-key" type="password" autocomplete="off" required>
+      <button type="submit">Load Google 3D</button>
+    </form>
+    <p class="key-help">The key stays in this tab for the session and is sent to Google when the map loads.</p>
+    <a href="https://developers.google.com/maps/documentation/javascript/demo-key" target="_blank" rel="noopener">Get a Maps Demo Key ↗</a>
+  </section>
+  <small class="credit">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></small>
+  <script type="module" src="drive.js"></script>
+</body>
+</html>

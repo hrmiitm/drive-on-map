@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+:root{font:16px/1.5 system-ui,sans-serif;--gold:#ffdf47;color:#fafbfd;background:#0b1017;color-scheme:dark}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;padding:0 6vw;isolation:isolate;position:relative}
+a,button{color:inherit;font:inherit}
+a{text-decoration:none}
+a:hover,button:hover{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:4px}
+.cover{position:absolute;inset:0;overflow:hidden;z-index:-1}
+#preview{position:absolute;inset:0 -6% 0 31%;background:url(robinson-road.jpg) center/cover}
+#preview canvas{width:100%;height:100%;display:block}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1017 31%,#0b1017f4 35%,#0b1017c9 41%,transparent 65%),linear-gradient(180deg,#03071199,transparent 21%,transparent 74%,#040813c9)}
+header,nav,.actions,footer,.play,#bookmarklet,.logo{display:flex;align-items:center}
+header{justify-content:space-between;min-height:96px}
+.logo{font-size:23px;font-weight:900;font-style:italic;letter-spacing:-1px;gap:14px}
+.logo i{width:30px;height:24px;background:repeating-linear-gradient(90deg,var(--gold) 0 7px,transparent 7px 11px);transform:skew(-26deg);margin-left:5px}
+nav{gap:30px;font-size:14px;font-weight:650}
+.play{padding:11px 18px;gap:15px;border-radius:9px;background:#0b1017df;border:1px solid #ffffff50}
+.play span,.direct,.kicker,em{color:var(--gold)}
+main{margin:auto 0;padding:28px 0;max-width:570px}
+.kicker{font-size:12px;letter-spacing:2px;font-weight:750;text-transform:uppercase;margin:0 0 15px}
+h1{font-size:clamp(52px,5vw,86px);letter-spacing:-.06em;line-height:1.025;margin:0;font-weight:850}
+em{font-weight:860}
+.lede{max-width:415px;color:#d0d7e2;font-size:17px;margin:21px 0 27px}
+.actions{gap:18px;flex-wrap:wrap}
+#bookmarklet{background:var(--gold);color:#11161c;font-weight:780;font-size:17px;gap:12px;border-radius:9px;padding:15px 23px;cursor:grab;box-shadow:0 4px 0 #97751d}
+#bookmarklet:hover{background:#ffeb77}
+#bookmarklet:active{cursor:grabbing}
+button{background:none;cursor:pointer;border:none;padding:10px 0;border-bottom:1px solid #ffffff60;font-size:14px}
+#copy-status{font-size:13px;color:#b7c0d0;margin:16px 0 26px}
+ol{padding:0;margin:0 0 19px;list-style:none;counter-reset:step;color:#e2e8f1;font-size:14px}
+li{margin:8px 0;counter-increment:step}
+li:before{content:counter(step);display:inline-grid;place-content:center;color:var(--gold);border:1px solid #ffffff42;width:21px;height:21px;border-radius:50%;font-size:12px;font-weight:700;margin-right:10px}
+li a{text-decoration:underline;text-underline-offset:3px}
+.direct{font-weight:650;font-size:14px}
+footer{padding:22px 0;justify-content:flex-end;gap:18px;color:#f4f7fd;font-size:12px;text-shadow:0 1px 4px #000}
+@media(max-width:960px){#preview{left:38%;right:-12%}.cover:after{background:linear-gradient(90deg,#0b1017 38%,#0b1017bd 54%,transparent 89%),linear-gradient(#070f1a88,transparent 28%,#050a1499)}main{max-width:450px}.lede{max-width:350px}}
+@media(max-width:735px){body{padding:0 5vw}header{min-height:72px}nav>a:first-child{display:none}.play{gap:5px;font-size:12px;padding:8px 10px}.logo{font-size:18px;gap:10px}.logo i{height:20px;width:25px}#preview{inset:0 0 auto;height:340px}.cover:after{background:linear-gradient(#090e18bb 0,transparent 13%,transparent 220px,#0b1017 340px)}main{margin:223px 0 0;padding:12px 0}h1{font-size:clamp(40px,10vw,60px)}.lede{font-size:15px}.actions{gap:12px}#bookmarklet{padding:13px 16px;font-size:15px}button{font-size:12px}footer{font-size:10px;justify-content:space-between}}
+@media(min-width:736px) and (max-height:780px){header{min-height:74px}main{padding:12px 0}footer{padding:14px 0}}
