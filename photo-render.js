@@ -36,6 +36,9 @@ function streetSurface({cols,rows}) {
       }
       void main(){
         float delta=max(disparity*.01,.025);
+        // A forward-facing camera cannot show the sides behind it. Bound
+        // parallax near the screen edges on long gaps between flat photos.
+        if(wide<.5)delta=clamp(delta,.025,max(.025,position.z*.36));
         vec3 r1=vec3(position.xy,position.z+delta);
         vec3 r2=position;
         uvA=pano(A*r1);
@@ -152,7 +155,7 @@ export async function createPhotoRenderer(host,route,depth,asset){
       const f=queue.shift();
       if(textures.has(f.id)||loading.has(f.id)||errors.has(f.id))continue;
       loading.add(f.id);
-      const job=f.local?loader.loadAsync('robinson/wide/'+f.n+'.jpg'):photoTexture(f).then(bitmap=>new T.Texture(bitmap));
+      const job=f.local?loader.loadAsync((f.seq===1123901?'london/':'robinson/wide/')+f.n+'.jpg'):photoTexture(f).then(bitmap=>new T.Texture(bitmap));
       job.then(texture=>{
         if(!wanted.has(f.id)){texture.image.close?.();texture.dispose();return;}
         texture.needsUpdate=true;

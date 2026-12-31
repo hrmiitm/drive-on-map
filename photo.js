@@ -1,7 +1,7 @@
-import {createPhotoRenderer} from './photo-render.js';
+import {createPhotoRenderer} from './photo-render.js?v=2';
 import {bindDrivingInput} from './driving-input.js';
-import {Network,point,road,edge,distance,angle,closest,split,rad} from './tracks.js';
-import {planner} from './planner.js';
+import {Network,point,road,edge,distance,angle,closest,split,rad} from './tracks.js?v=2';
+import {planner} from './planner.js?v=2';
 import {requestedPoint} from './roads.js';
 
 const $=s=>document.querySelector(s);
@@ -23,7 +23,7 @@ function tell(text){
 }
 function routeName(f){
   $('#road').textContent=road(f);
-  $('#subtitle').textContent=f.local?'Singapore':f.date+' · '+(f.wide?'360°':'Forward only');
+  $('#subtitle').textContent=f.local?(f.seq===1123901?'London':'Singapore'):f.date+' · '+(f.wide?'360°':'Forward only');
   if(window.drivePack)$('#credit').href='https://kartaview.org/details/'+f.seq+'/'+f.n;
   else $('#credit').href='credits.html?seq='+f.seq+'&n='+f.n;
   $('#lab').href='experimental.html?map=google&lat='+f.lat+'&lng='+f.lng;
@@ -32,7 +32,7 @@ function mini(){
   const ctx=$('#mini').getContext('2d'),p=pos();
   const xy=f=>[226+(f.lng-p.lng)*222640*Math.cos(p.lat*rad),144+(p.lat-f.lat)*222640];
   ctx.fillStyle='#151e2b';ctx.fillRect(0,0,452,266);
-  if(distance(p,mapData.originPoint)<800){
+  if(mapData&&distance(p,mapData.originPoint)<800){
     const [x,y]=xy(mapData.originPoint);
     ctx.drawImage(miniBase,Math.round(x-740),Math.round(y-1000));
   }
@@ -61,10 +61,27 @@ function mini(){
   ctx.beginPath();ctx.moveTo(0,-23);ctx.lineTo(18,18);ctx.lineTo(0,10);ctx.lineTo(-18,18);ctx.closePath();
   ctx.fillStyle='white';ctx.strokeStyle='#141924';ctx.lineWidth=5;ctx.stroke();ctx.fill();ctx.restore();
 }
-function base(){
+// Load the detailed minimap only for the area currently being driven.
+let activeBase;
+const centers={};
+async function updateBase(p){
+  const city=Object.keys(centers).find(name=>distance(p,centers[name])<1300)??null;
+  if(city===activeBase)return;
+  activeBase=city;mapData=miniBase=null;
+  if(!city)return;
+  const path='data/'+city+'.json';
+  try{
+    const data=window.drivePack?.[path]??await fetch(path).then(r=>r.json());
+    if(city!==activeBase)return;
+    mapData=data;
+    base(centers[city]);
+    dirty=true;
+  }catch{if(city===activeBase)activeBase=mapData=miniBase=null;} // The route still renders without a basemap.
+}
+function base(center){
   miniBase=document.createElement('canvas');miniBase.width=1480;miniBase.height=2000;
   const pen=miniBase.getContext('2d');
-  const center=mapData.originPoint=net.tracks.get(8342345)[17];
+  mapData.originPoint=center;
   const draw=([x,y])=>pen.lineTo(740+2*(x+(mapData.origin[1]-center.lng)*111320*Math.cos(center.lat*rad)),1000+2*(y+(center.lat-mapData.origin[0])*111320));
   pen.fillStyle='#27303e';
   for(const poly of mapData.buildings){pen.beginPath();poly.slice(0,-2).forEach(draw);pen.fill();}
@@ -144,7 +161,7 @@ function buffer(){
 function drive(start,r,plan=null){
   returnCheck=null;originalGuide=plan;
   guide=plan?new Map(plan.map((s,i)=>[s.a.id+'/'+s.dir,plan[i+1]||null])):null;
-  radius=r;origin=start;segment=start;
+  radius=r;origin=start;segment=start;updateBase(start.a);
   t=v=offset=lateral=steer=queued=reverseDelay=0;history=[];rotation=null;lastSearch=null;
   tell('');renderer.retry();dirty=bufferDirty=true;ready=false;
   if(document.activeElement)document.activeElement.blur();
@@ -296,8 +313,10 @@ async function fullscreen(){
 }
 async function start(){
   const json=async path=>window.drivePack?.[path]??(await fetch(path)).json();
-  const [route,depth,local,data]=await Promise.all([json('robinson/route.json'),fetch(window.drivePack?.depth||'robinson/depth.bin').then(r=>r.arrayBuffer()),json('robinson/local.json'),json('data/singapore.json')]);
-  mapData=data;net.add(local);base();
+  const [route,depth,local,london]=await Promise.all([json('robinson/route.json'),fetch(window.drivePack?.depth||'robinson/depth.bin').then(r=>r.arrayBuffer()),json('robinson/local.json'),window.drivePack?[]:json('london/local.json')]);
+  net.add(local);net.add(london);
+  centers.singapore=local[17];
+  if(london.length)centers.london=london[20];
   renderer=await createPhotoRenderer($('#stage'),route,new Uint16Array(depth),window.drivePack?.model||'car.glb');
   openMap=window.drivePack?()=>{}:planner(net,drive);
   if(window.drivePack){
@@ -321,7 +340,7 @@ async function start(){
   window.addEventListener('resize',()=>{renderer.resize();dirty=true;});
   document.addEventListener('visibilitychange',()=>{last=0;v=lateral=steer=0;dirty=true;});
   const request=requestedPoint(params);
-  const first=net.tracks.get(8342345)[0];
+  const first=params.get('city')==='london'&&london.length?london[0]:local[0];
   drive(edge(first,1),radius);
   requestAnimationFrame(tick);
   if(!request&&params.has("pick")&&!window.drivePack)openMap(first,radius);

@@ -66,7 +66,10 @@ aside{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:22px
 #picker button,#picker input{padding:9px 10px;border-radius:8px}
 #picker #close{font-size:22px;padding:0;width:31px;line-height:30px}
 #picker input{flex:1;min-width:50px;color:white;background:#0b121b;border:1px solid #ffffff45;font:13px system-ui}
-#picker .examples button{font-size:11px;color:var(--yellow);padding:3px 1px;background:none;border:none;margin-right:4px}
+#picker .examples button{flex:1;padding:7px 4px;color:var(--yellow);background:#202b3b}
+#picker .examples button:hover,#picker #home:hover{border-color:var(--yellow)}
+#picker .examples small{display:block;margin-top:2px;font:500 11px system-ui;color:#c7d1e1}
+#picker #home{font-size:12px;color:var(--yellow);padding:4px;background:none}
 #range button,.actions button{flex:1}
 #paths{display:grid;gap:6px;overflow:auto;min-height:76px;max-height:216px}
 #paths:empty{display:none}

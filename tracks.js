@@ -7,6 +7,10 @@ export const point=(a,b,t)=>({lat:a.lat+(b.lat-a.lat)*t,lng:a.lng+(b.lng-a.lng)*
 export function road(f){
   if(f.seq===8342345 && f.n<=33)return f.n<4?'Anson Road':'Robinson Road';
   if(f.seq===8358329 && f.n>=1724&&f.n<=1754)return 'Maxwell Road';
+  if(f.seq===1123901 && f.n>=640 && f.n<=678){
+    if(f.n<654)return 'Westminster Bridge';
+    return f.n<666?'Bridge Street':'Parliament Square';
+  }
   return 'Track '+f.seq;
 }
 export function edge(a,dir){

@@ -1,4 +1,4 @@
-import {edge,distance,angle} from './tracks.js';
+import {edge,distance,angle} from './tracks.js?v=2';
 
 // Shortest path through camera positions. Track changes need both proximity
 // and compatible headings. A penalty discourages unnecessary changes.

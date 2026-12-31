@@ -1,7 +1,7 @@
 import {findRoute} from './routing.js';
-import {edge,road,bearing,distance} from './tracks.js';
+import {edge,road,bearing,distance} from './tracks.js?v=2';
 const $=s=>document.querySelector(s);
-const city={home:[1.277718,103.848236],cross:[1.276382,103.847017],west:[51.50072,-.12462]};
+const city={home:[1.277718,103.848236],cross:[1.276382,103.847017],west:[51.500805,-.120579]};
 const compass=h=>['N','NE','E','SE','S','SW','W','NW'][(Math.round(h*4/Math.PI)+8)%8];
 export function planner(net,drive){
   const dialog=$('#picker'),status=$('#status'),go=$('#go'),flip=$('#flip'),coords=$('#coordinates');

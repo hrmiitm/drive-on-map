@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Choose a Google Maps pin and drive through real street photos. Start in Singapore or explore a location with KartaView coverage.">
+<meta name="description" content="Choose a Google Maps pin and drive through real street photos. Start in Singapore or London, or explore a location with KartaView coverage.">
 <title>Drive on Map · Street photo driving game</title>
-<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="landing.css?v=2">
 </head>
 <body>
 <div class="cover" aria-hidden="true"><div id="preview"></div></div>
 <header>
   <a class="logo" href="./"><i></i>Drive on Map</a>
-  <nav><a href="https://github.com/hrmiitm/drive-on-map#readme">Guide ↗</a><a class="play" href="play.html">Play Singapore <span>→</span></a></nav>
+  <nav aria-label="Quick drives">
+    <a href="https://github.com/hrmiitm/drive-on-map#readme">Guide ↗</a>
+    <a class="play" href="play.html" title="Anson Road to Robinson Road">Play Singapore <span>→</span></a>
+    <a class="play" href="play.html?city=london" title="Westminster Bridge to Parliament Square">Play London <span>→</span></a>
+  </nav>
 </header>
 <main>
   <p class="kicker">Street photo driving game</p>

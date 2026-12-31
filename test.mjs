@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync, statSync} from 'node:fs';
 import vm from 'node:vm';
-import {Network,edge,distance} from './tracks.js';
+import {Network,edge,distance,road} from './tracks.js';
 import {findRoute} from './routing.js';
 const load=path=>JSON.parse(readFileSync(path,'utf8'));
 const network=new Network(),local=load('robinson/local.json');
@@ -25,6 +25,19 @@ for(const n of [1726,1748]){
 }
 assert.equal(findRoute(network,first,{lat:0,lng:0}),null);
 assert.equal(network.around({lat:0,lng:0},500).length,0);
+const london=load('london/local.json');
+network.add(london);
+assert.equal(london.length,39);
+assert.equal(road(london[0]),'Westminster Bridge');
+assert.equal(road(london.at(-1)),'Parliament Square');
+const bridge=findRoute(network,edge(london[0],1),london.at(-1));
+assert.equal(bridge.length,london.length-1);
+assert.ok(bridge.reduce((d,s)=>d+s.len,0)>520);
+for(const f of london){
+  assert.equal(f.wide,false);
+  assert.ok(f.local&&statSync('london/'+f.n+'.jpg').size>10000);
+}
+assert.match(readFileSync('index.html','utf8'),/href="play.html\?city=london"/);
 const base='https://hrmiitm.github.io/drive-on-map/';
 const elements={};
 vm.runInNewContext(readFileSync('setup.js','utf8'),{

@@ -1,14 +1,22 @@
 # Drive on Map
 
-[Install the bookmarklet](https://hrmiitm.github.io/drive-on-map/) · [Play Singapore](https://hrmiitm.github.io/drive-on-map/play.html) · [Choose a route](https://hrmiitm.github.io/drive-on-map/play.html?pick=1)
+[Install the bookmarklet](https://hrmiitm.github.io/drive-on-map/) · [Play Singapore](https://hrmiitm.github.io/drive-on-map/play.html) · [Play London](https://hrmiitm.github.io/drive-on-map/play.html?city=london) · [Choose a route](https://hrmiitm.github.io/drive-on-map/play.html?pick=1)
 
 Drive a red sports car through street photographs. Start from a Google Maps pin, pick a photographed road and choose a finish or explore as you go. The main game runs in a modern WebGL browser without a Google API key.
 
-## Start in Singapore
+## Featured cities
+
+Choose **Play Singapore** or **Play London** on the home page to start driving immediately. Press **M** to switch cities, set a finish or explore another area. Each city includes a starter route. The game loads the photos closest to your car first and looks for more coverage as you drive.
+
+### Singapore
 
 Open **Play Singapore** and hold **↑** to move from Anson Road toward Robinson Road. At Maxwell Road, queue a left or right turn with **Q** or **E**. For a guided drive, open **Route**, pick **Maxwell junction**, select Anson Road heading northeast, click **Set finish** and click a point along Maxwell Road. Press **Drive** when the green path appears. Hold **↑** through the junction and the game will slow down and turn for you.
 
-Try [Robinson Road near 77 Robinson Road](https://hrmiitm.github.io/drive-on-map/play.html?lat=1.277718&lng=103.848236&pick=1) or [Westminster in London](https://hrmiitm.github.io/drive-on-map/play.html?lat=51.50072&lng=-0.12462&pick=1). Singapore includes two bundled photo tracks. London uses the live photo service.
+The [Robinson Road preset](https://hrmiitm.github.io/drive-on-map/play.html?lat=1.277718&lng=103.848236&pick=1) starts near 77 Robinson Road.
+
+### London
+
+[Play London](https://hrmiitm.github.io/drive-on-map/play.html?city=london) starts on Westminster Bridge, facing Big Ben. Hold **↑** to drive along Bridge Street to Parliament Square. The `london/` directory includes 39 forward-facing photos covering about 527 metres. Hold **↓** to reverse. A U-turn requires an opposing track from the live service.
 
 ## Install once, drive from Google Maps
 
@@ -69,7 +77,7 @@ Run the automated checks with Node.js 22 or newer.
 node test.mjs
 ```
 
-The tests cover the bundled assets, both turns at the junction, return-track selection, connected and unreachable finishes, photo filtering and Maps URL parsing. For a browser check, drive the Singapore junction above, then pick London and verify that an online path loads. Switch camera, reverse and try a U-turn where available.
+The tests cover the bundled assets, both turns at the junction, return-track selection, connected and unreachable finishes, photo filtering and Maps URL parsing. For a browser check, drive the Singapore junction above, then pick London and verify that Westminster Bridge loads. Switch camera, reverse and try a U-turn where available.
 
 ## Publish
 
@@ -77,6 +85,6 @@ GitHub Pages serves this repository directly. In **Settings → Pages**, choose 
 
 ## Credits
 
-[Street photographs and adaptations](https://hrmiitm.github.io/drive-on-map/credits.html) © KartaView contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Singapore uses [sequence 8342345](https://kartaview.org/details/8342345/17), frames 0–33, and [sequence 8358329](https://kartaview.org/details/8358329/1738), frames 1724–1754. The in-game credit links to the current photo. See the [KartaView terms](https://kartaview.org/terms).
+[Street photographs and adaptations](https://hrmiitm.github.io/drive-on-map/credits.html) © KartaView contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Singapore uses [sequence 8342345](https://kartaview.org/details/8342345/17), frames 0–33, and [sequence 8358329](https://kartaview.org/details/8358329/1738), frames 1724–1754. London uses [sequence 1123901](https://kartaview.org/details/1123901/640), frames 640–678. The in-game credit links to the current photo. See the [KartaView terms](https://kartaview.org/terms).
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. [Red sports car by Mint](https://mint.gg/free-3d-models/red-sports-car), CC0. Bundled libraries include [Three.js](THREE-LICENSE.txt) and [Leaflet](vendor/leaflet-license.txt).

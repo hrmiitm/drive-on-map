@@ -6,7 +6,7 @@
 <title>Drive on Map · Photo routes</title>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <script src="vendor/leaflet.js"></script>
-<link rel="stylesheet" href="photo.css?v=4">
+<link rel="stylesheet" href="photo.css?v=5">
 </head>
 <body>
 <main id="stage" aria-label="Street photo drive"></main>
@@ -40,7 +40,11 @@
 <div class="panel-title"><h1>Choose a route</h1><button id="close" aria-label="Close route picker">×</button></div>
 <p>Click the map to move your pin. Pick a highlighted path to drive.</p>
 <form id="pin-form"><input id="coordinates" aria-label="Latitude and longitude or Google Maps link" placeholder="Coordinates or Maps URL" required><button>Pin</button></form>
-<div class="examples"><button id="home">Robinson Rd</button><button id="cross">Maxwell junction</button><button id="west">London</button></div>
+<div class="examples" role="group" aria-label="Featured cities">
+  <button id="cross">Singapore<small>Maxwell junction</small></button>
+  <button id="west">London<small>Westminster Bridge</small></button>
+</div>
+<button id="home">Robinson Road · Singapore</button>
 <h2>Loading radius</h2>
 <div id="range"><button data-radius="50">50 m</button><button data-radius="100">100 m</button><button data-radius="500">500 m</button></div>
 <h2 id="tracks-label">Photo paths</h2>
@@ -50,6 +54,6 @@
 </aside>
 </dialog>
 <div id="loading" role="status">Preparing street photos…</div>
-<script type="module" src="photo.js?v=8"></script>
+<script type="module" src="photo.js?v=9"></script>
 </body>
 </html>
